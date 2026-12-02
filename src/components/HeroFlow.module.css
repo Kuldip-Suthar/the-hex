@@ -271,39 +271,46 @@
 }
 
 /* ==================================================================
-   Compact version (≤980px) — HeroFlowMobile
+   Compact version (≤980px) — HeroFlowMobile, a vertical pipeline:
+     goal chip → spark down → HEX node (step cycles) → spark down → result
    12s cycle, each story owns one quarter (3s):
      0–3%      goal chip slides in
-     3–11%     spark runs along the connector
-     11.5–23%  result chip pops in with a check and holds
+     3–9%      spark runs down into the HEX node
+     9.5–12.5% spark runs down to the result
+     13–23%    result chip pops in with a check and holds
      25%       both swap out for the next story
    ================================================================== */
 .mobile {
   display: none;
   width: 100%;
-  max-width: 440px;
+  max-width: 360px;
   margin: 0 auto;
-  padding: 14px 14px 12px;
-  border-radius: 20px;
+  padding: 16px;
+  border-radius: 22px;
   background: color-mix(in srgb, var(--p2-surface, #fff) 70%, transparent);
   border: 1px solid color-mix(in srgb, var(--p2-text, #111) 9%, transparent);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
 }
 
 @media (max-width: 980px) {
-  .mobile { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .mobile { display: flex; flex-direction: column; align-items: stretch; order: 2; }
 }
 
 .mobile[data-paused] * { animation-play-state: paused !important; }
 
-.mRow {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 1fr 44px 1fr;
-  align-items: center;
+.mCaption {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--p2-text2, var(--text-secondary));
+  opacity: 0.75;
 }
+.mCaption:first-child { margin-bottom: 8px; }
+.mCaption:last-child { margin-top: 8px; }
 
 /* All four chips share one grid cell and take turns */
 .mSlot { display: grid; min-width: 0; }
@@ -312,10 +319,10 @@
 .mChip {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 10px;
   min-width: 0;
-  padding: 7px 9px;
-  border-radius: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
   border: 1px solid transparent;
   opacity: 0;
   animation: var(--cycle) cubic-bezier(0.22, 1, 0.36, 1) calc(var(--start) + var(--lane-gap) * var(--i)) infinite both;
@@ -333,22 +340,31 @@
 
 .mIcon {
   flex-shrink: 0;
-  width: 24px;
-  height: 24px;
+  width: 32px;
+  height: 32px;
   display: grid;
   place-items: center;
-  border-radius: 8px;
+  border-radius: 10px;
   color: #8b5cf6;
   background: rgba(139, 92, 246, 0.14);
 }
 .mChipOut .mIcon { color: #ff4d6d; background: rgba(255, 77, 109, 0.14); }
 
+.mText { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+
 .mLabel {
-  min-width: 0;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.2;
   color: var(--p2-text, var(--text-primary));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mSub {
+  font-size: 12px;
+  line-height: 1.2;
+  color: var(--p2-text2, var(--text-secondary));
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -357,8 +373,8 @@
 .mCheck {
   flex-shrink: 0;
   margin-left: auto;
-  width: 15px;
-  height: 15px;
+  width: 20px;
+  height: 20px;
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -367,62 +383,75 @@
 }
 
 @keyframes mIn {
-  0% { opacity: 0; translate: -10px 0; }
+  0% { opacity: 0; translate: 0 -8px; }
   3%, 23% { opacity: 1; translate: 0 0; }
   25%, 100% { opacity: 0; translate: 0 0; }
 }
 @keyframes mOut {
-  0%, 11% { opacity: 0; scale: 0.85; }
-  13%, 23% { opacity: 1; scale: 1; }
+  0%, 12.5% { opacity: 0; scale: 0.9; }
+  14%, 23% { opacity: 1; scale: 1; }
   25%, 100% { opacity: 0; scale: 1; }
 }
 
-/* Connector with a spark running left → right once per story */
+/* Vertical connector with a spark running down once per story */
 .mLink {
   position: relative;
-  height: 2px;
-  margin: 0 4px;
+  align-self: center;
+  width: 2px;
+  height: 26px;
   border-radius: 2px;
-  background: linear-gradient(90deg, rgba(139, 92, 246, 0.5), rgba(255, 77, 109, 0.5));
-}
-.mLink::after {
-  content: "";
-  position: absolute;
-  right: -3px;
-  top: -3px;
-  border: 4px solid transparent;
-  border-left: 5px solid rgba(255, 77, 109, 0.7);
-  border-right: 0;
+  background: linear-gradient(180deg, rgba(139, 92, 246, 0.55), rgba(255, 77, 109, 0.55));
 }
 .mSpark {
   position: absolute;
-  top: -3px;
-  left: 0;
+  left: -3px;
+  top: 0;
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: #ff7a8a;
   box-shadow: 0 0 8px 2px rgba(255, 77, 109, 0.7);
   opacity: 0;
-  animation: mSpark var(--lane-gap) ease-in-out var(--start) infinite both;
+  animation: var(--lane-gap) ease-in-out var(--start) infinite both;
 }
-@keyframes mSpark {
-  0%, 10% { left: 0; opacity: 0; }
-  15% { opacity: 1; }
-  42% { left: calc(100% - 8px); opacity: 1; }
-  47%, 100% { left: calc(100% - 8px); opacity: 0; }
+.mSparkIn { background: #a07cf8; box-shadow: 0 0 8px 2px rgba(139, 92, 246, 0.7); animation-name: mSparkIn; }
+.mSparkOut { animation-name: mSparkOut; }
+@keyframes mSparkIn {
+  0%, 10% { top: 0; opacity: 0; }
+  14% { opacity: 1; }
+  34% { top: calc(100% - 8px); opacity: 1; }
+  37%, 100% { top: calc(100% - 8px); opacity: 0; }
+}
+@keyframes mSparkOut {
+  0%, 38% { top: 0; opacity: 0; }
+  40% { opacity: 1; }
+  50% { top: calc(100% - 8px); opacity: 1; }
+  53%, 100% { top: calc(100% - 8px); opacity: 0; }
 }
 
-/* Reuses the desktop status chip pieces, laid out inline */
-.mStatus {
+/* HEX node in the middle: logo + current step + progress */
+.mHub {
+  align-self: center;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(160, 124, 248, 0.35);
+  background: rgba(160, 124, 248, 0.08);
+  box-shadow: 0 0 24px rgba(160, 124, 248, 0.18);
+  color: var(--p2-text, var(--text-primary));
+}
+.mHubMark { display: flex; }
+.mHubSteps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: var(--p2-text, var(--text-primary));
 }
+.mHubBar { width: 40px; }
 
 @media (prefers-reduced-motion: reduce) {
   .mobile * { animation: none !important; }

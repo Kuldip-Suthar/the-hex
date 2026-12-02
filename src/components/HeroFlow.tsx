@@ -6,6 +6,7 @@ import {
   Rocket, MonitorCheck, BadgeCheck, ChartLine, Check,
   type LucideIcon,
 } from "lucide-react";
+import HexLogo from "./HexLogo";
 import f from "./HeroFlow.module.css";
 
 /**
@@ -175,40 +176,50 @@ export function HeroFlowMobile() {
       aria-hidden="true"
       style={{ "--cycle": `${M_CYCLE}s`, "--start": `${START}s`, "--lane-gap": `${M_CYCLE / 4}s` } as CSSProperties}
     >
-      <div className={f.mRow}>
-        <div className={f.mSlot}>
-          {lanes.map((l, i) => (
-            <div key={l.y} className={`${f.mChip} ${f.mChipIn}`} style={{ "--i": i } as CSSProperties}>
-              <span className={f.mIcon}><l.inIcon size={14} /></span>
+      {/* Vertical pipeline: goal → HEX → result */}
+      <span className={f.mCaption}>What you bring</span>
+      <div className={f.mSlot}>
+        {lanes.map((l, i) => (
+          <div key={l.y} className={`${f.mChip} ${f.mChipIn}`} style={{ "--i": i } as CSSProperties}>
+            <span className={f.mIcon}><l.inIcon size={16} /></span>
+            <span className={f.mText}>
               <span className={f.mLabel}>{l.inLabel}</span>
-            </div>
-          ))}
-        </div>
-
-        <div className={f.mLink}>
-          <span className={f.mSpark} />
-        </div>
-
-        <div className={f.mSlot}>
-          {lanes.map((l, i) => (
-            <div key={l.y} className={`${f.mChip} ${f.mChipOut}`} style={{ "--i": i } as CSSProperties}>
-              <span className={f.mIcon}><l.outIcon size={14} /></span>
-              <span className={f.mLabel}>{l.outLabel}</span>
-              <span className={f.mCheck}><Check size={9} strokeWidth={3.5} /></span>
-            </div>
-          ))}
-        </div>
+              <span className={f.mSub}>{l.inSub}</span>
+            </span>
+          </div>
+        ))}
       </div>
 
-      <div className={f.mStatus}>
-        <span className={f.statusDot} />
-        <span className={f.statusSteps}>
-          {steps.map((s, i) => (
-            <span key={s} className={f.step} style={{ "--i": i } as CSSProperties}>{s}</span>
-          ))}
+      <div className={f.mLink}><span className={`${f.mSpark} ${f.mSparkIn}`} /></div>
+
+      <div className={f.mHub}>
+        <span className={f.mHubMark}><HexLogo height={16} agency={false} /></span>
+        <span className={f.mHubSteps}>
+          <span className={f.statusDot} />
+          <span className={f.statusSteps}>
+            {steps.map((s, i) => (
+              <span key={s} className={f.step} style={{ "--i": i } as CSSProperties}>{s}</span>
+            ))}
+          </span>
         </span>
-        <span className={f.statusBar}><span /></span>
+        <span className={`${f.statusBar} ${f.mHubBar}`}><span /></span>
       </div>
+
+      <div className={f.mLink}><span className={`${f.mSpark} ${f.mSparkOut}`} /></div>
+
+      <div className={f.mSlot}>
+        {lanes.map((l, i) => (
+          <div key={l.y} className={`${f.mChip} ${f.mChipOut}`} style={{ "--i": i } as CSSProperties}>
+            <span className={f.mIcon}><l.outIcon size={16} /></span>
+            <span className={f.mText}>
+              <span className={f.mLabel}>{l.outLabel}</span>
+              <span className={f.mSub}>{l.outSub}</span>
+            </span>
+            <span className={f.mCheck}><Check size={10} strokeWidth={3.5} /></span>
+          </div>
+        ))}
+      </div>
+      <span className={f.mCaption}>What you get</span>
     </div>
   );
 }

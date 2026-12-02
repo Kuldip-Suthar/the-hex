@@ -65,6 +65,9 @@ export default function DriveCity({ items }: { items: ServiceGlobeItem[] }) {
   // Directions currently held (keys or D-pad); the last one pressed wins.
   const held = useRef<Dir[]>([]);
   const onScreen = useRef(false);
+  // Arrow keys drive only while the pointer is over the map or it has focus,
+  // so they still scroll the page everywhere else.
+  const hovering = useRef(false);
   const [active, setActive] = useState<string | null>(null);
   // Last district parked in: its card stays open after the car drives off,
   // so the mouse can reach the card's button without the card vanishing.
@@ -333,7 +336,8 @@ export default function DriveCity({ items }: { items: ServiceGlobeItem[] }) {
     io.observe(el);
     const typing = (t: EventTarget | null) => t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
     const down = (e: KeyboardEvent) => {
-      if (!onScreen.current || typing(e.target) || e.metaKey || e.ctrlKey || e.altKey) return;
+      const engaged = hovering.current || !!frameRef.current?.contains(document.activeElement);
+      if (!onScreen.current || !engaged || typing(e.target) || e.metaKey || e.ctrlKey || e.altKey) return;
       const k = e.key.toLowerCase();
       const dir = KEY_DIRS[k];
       if (dir) {
@@ -383,11 +387,22 @@ export default function DriveCity({ items }: { items: ServiceGlobeItem[] }) {
         data-driving={(driving && mouseSteer) || undefined}
         role="region"
         aria-label="HEX City drive mode. Hold the arrow keys or WASD, or use the on-screen pad, to drive. Press Enter to explore a district."
-        onPointerEnter={(e) => e.pointerType === "mouse" && setDriving(true)}
-        onPointerLeave={() => setDriving(false)}
+        tabIndex={0}
+        onPointerEnter={(e) => {
+          if (e.pointerType !== "mouse") return;
+          hovering.current = true;
+          setDriving(true);
+        }}
+        onPointerLeave={() => {
+          hovering.current = false;
+          setDriving(false);
+        }}
         onPointerMove={onPointerMove}
         onPointerDown={onPointerDown}
       >
+        {/* Map + everything pinned to it. The card sits outside this box so
+            on phones it can drop below the map without shifting the pins. */}
+        <div className={c.mapArea}>
         <svg ref={svgRef} className={c.map} viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
           <CityScene />
 
@@ -514,6 +529,8 @@ export default function DriveCity({ items }: { items: ServiceGlobeItem[] }) {
             </motion.div>
           )}
         </AnimatePresence>
+
+        </div>
 
         {/* service card when parked in a district */}
         <AnimatePresence>

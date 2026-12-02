@@ -10,7 +10,8 @@ import {
   useMotionValueEvent,
   useInView,
 } from "framer-motion";
-import { Globe, Smartphone, Palette, TrendingUp, Code2, Shield, Check } from "lucide-react";
+import Link from "next/link";
+import { Globe, Smartphone, Palette, TrendingUp, Code2, Shield, Check, ArrowRight } from "lucide-react";
 import s from "@/app/shared.module.css";
 import LiquidGlassButton from "@/app/components/LiquidGlassButton";
 import HeroLogoAssemble from "./HeroLogoAssemble";
@@ -137,7 +138,7 @@ export default function ServicesShowcase() {
   return (
     <>
       {/* Section Title (static, above the pinned scroll area) */}
-      <div className="relative w-full z-20 pt-24 pb-16 md:pt-32 md:pb-20">
+      <div className="relative w-full z-20 pt-20 pb-6 md:pt-32 md:pb-20">
         <div className={s.wrapper} style={{ textAlign: "center", marginLeft: "auto", marginRight: "auto", maxWidth: 640 }}>
           <span className={s.sectionTag}>What We Do</span>
           <h2 className={s.sectionTitle}>
@@ -256,6 +257,31 @@ export default function ServicesShowcase() {
           </motion.div>
         </div>
       </section>
+
+      {/* Phones: the pinned laptop is hidden and the services become a
+          swipeable row of cards (the next card peeks in to invite a swipe). */}
+      <div className={l.mList} role="list" aria-label="Services">
+        {SERVICES.map((svc) => {
+          const Icon = svc.icon;
+          return (
+            <Link
+              key={svc.number}
+              href="/services"
+              role="listitem"
+              className={l.mCard}
+              style={{ "--accent": svc.glow } as React.CSSProperties}
+            >
+              <span className={l.mCardTop}>
+                <span className={l.mIcon}><Icon size={20} /></span>
+                <span className={l.mNum}>{svc.number} / {String(N).padStart(2, "0")}</span>
+              </span>
+              <span className={l.mTitle}>{svc.title}</span>
+              <span className={l.mDesc}>{svc.desc}</span>
+              <span className={l.mCta}>{svc.cta} <ArrowRight size={15} /></span>
+            </Link>
+          );
+        })}
+      </div>
     </>
   );
 }

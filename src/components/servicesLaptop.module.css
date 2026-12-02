@@ -443,10 +443,79 @@
     gap: 8px;
   }
   .copy { min-height: 230px; order: 2; align-items: flex-start; }
-  .laptopWrap { --w: min(100%, 560px); order: 1; margin-bottom: calc(var(--w) * 0.08); }
+  /* Width from the viewport: a % here would resolve against the grid row's
+     height inside --lid-h and squash the laptop into a thin bar. */
+  .laptopWrap { --w: min(calc(100vw - 32px), 560px, 62svh); order: 1; margin-bottom: calc(var(--w) * 0.08); }
   .title { font-size: 28px; margin-bottom: 10px; }
   .desc { font-size: 14px; margin-bottom: 16px; }
   .counter { margin-bottom: 10px; }
+}
+
+/* ---------- phones: swipeable service cards ---------- */
+.mList { display: none; }
+
+@media (max-width: 760px) {
+  .track { display: none; }
+  .mList {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    padding: 8px 16px 40px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mList::-webkit-scrollbar { display: none; }
+}
+
+.mCard {
+  position: relative;
+  flex: 0 0 82%;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 18px 18px;
+  border-radius: 20px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--p2-text);
+  background:
+    radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%),
+    var(--p2-surface);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--p2-border));
+  box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+.mCard::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+.mCardTop { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.mIcon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.mNum { font-size: 12px; font-weight: 800; letter-spacing: 0.16em; color: var(--accent); }
+.mTitle { font-size: 21px; font-weight: 800; letter-spacing: -0.4px; line-height: 1.2; }
+.mDesc { flex: 1; font-size: 14px; line-height: 1.6; color: var(--p2-text2); }
+.mCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--accent);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -59,12 +59,15 @@
   border: 1px solid var(--p2-border);
   box-shadow: var(--p2-shadow-lg), 0 24px 70px -30px rgba(139, 92, 246, 0.55);
   background: var(--grass);
-  touch-action: manipulation;
+  /* vertical swipes on the map scroll the page */
+  touch-action: pan-y pinch-zoom;
 }
 .frame:focus-visible { box-shadow: 0 0 0 3px #8b5cf6, var(--p2-shadow-lg); }
 @media (hover: hover) and (pointer: fine) {
   .frame[data-driving] { cursor: none; }
 }
+
+.mapArea { position: relative; }
 
 .map { display: block; width: 100%; height: auto; user-select: none; }
 
@@ -464,16 +467,25 @@
 
 /* ---------- responsive ---------- */
 @media (max-width: 760px) {
-  .pinName, .progressLabel { display: none; }
-  .dpad { width: 108px; height: 108px; }
-  .controls { right: 10px; bottom: 10px; }
-  .finish { right: 10px; bottom: 130px; }
-  .gps { padding: 6px 12px 6px 6px; }
-  .gpsIcon { width: 34px; height: 34px; }
-  .gpsText strong { font-size: 13px; }
-  .gpsText span { font-size: 11px; }
-  .card { position: static; width: auto; margin: 12px; }
-  .banner { top: 64px; font-size: 13px; }
+  /* Phones: the map is short, so the HUD shrinks to a slim GPS bar, the
+     progress chip goes (the quick-travel buttons below show ✓ instead) and
+     the service card sits under the map instead of on top of it. */
+  .pinName, .progress, .banner { display: none; }
+  .pinHead { width: 30px; height: 30px; }
+  .pinHead svg { width: 14px; height: 14px; }
+  .dpad { width: 92px; height: 92px; }
+  .padBtn { border-radius: 9px; }
+  .padBtn svg { width: 16px; height: 16px; }
+  .controls { right: 8px; bottom: 8px; }
+  .finish { right: 10px; bottom: 110px; }
+  .gps { top: 8px; left: 8px; right: 8px; translate: none; max-width: none; gap: 8px; padding: 5px 10px 5px 5px; border-radius: 12px; }
+  .gpsIcon { width: 28px; height: 28px; border-radius: 8px; }
+  .gpsIcon svg { width: 16px; height: 16px; }
+  .gpsText strong { font-size: 12.5px; }
+  .gpsText span { font-size: 10.5px; }
+  .card { position: static; width: auto; margin: 0; border-radius: 0; border-left: 0; border-right: 0; border-bottom: 0; }
+  .explore { width: 100%; justify-content: center; }
+  .legendItem { padding: 7px 11px; font-size: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
