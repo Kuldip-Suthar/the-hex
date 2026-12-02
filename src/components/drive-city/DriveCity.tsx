@@ -66,6 +66,9 @@ export default function DriveCity({ items }: { items: ServiceGlobeItem[] }) {
   const held = useRef<Dir[]>([]);
   const onScreen = useRef(false);
   const [active, setActive] = useState<string | null>(null);
+  // Last district parked in: its card stays open after the car drives off,
+  // so the mouse can reach the card's button without the card vanishing.
+  const [cardKey, setCardKey] = useState<string | null>(null);
   const [visited, setVisited] = useState<string[]>([]);
   const [gps, setGps] = useState<Gps>({ kind: "straight", text: "Move your mouse into the city", sub: "Your cursor becomes a car — drive to explore our services" });
   const [banner, setBanner] = useState<string | null>(null);
@@ -146,6 +149,7 @@ export default function DriveCity({ items }: { items: ServiceGlobeItem[] }) {
     activeRef.current = next;
     setActive(next);
     if (inside && next) {
+      setCardKey(next);
       setBanner(`Welcome to ${inside.name}`);
       if (!visitedRef.current.has(next)) {
         visitedRef.current.add(next);
@@ -366,8 +370,9 @@ export default function DriveCity({ items }: { items: ServiceGlobeItem[] }) {
   }, [warpItem]);
   const handleFinished = useCallback(() => setWarpItem(null), []);
 
-  const activeItem = active ? byKey[active] : null;
   const activeDistrict = active ? DISTRICTS.find((d) => d.key === active) : null;
+  const cardItem = cardKey ? byKey[cardKey] : null;
+  const cardDistrict = cardKey ? DISTRICTS.find((d) => d.key === cardKey) : null;
   const GpsIcon = { left: CornerUpLeft, right: CornerUpRight, straight: ArrowUp, uturn: RotateCcw, arrived: Flag, done: Trophy }[gps.kind];
 
   return (
@@ -512,28 +517,31 @@ export default function DriveCity({ items }: { items: ServiceGlobeItem[] }) {
 
         {/* service card when parked in a district */}
         <AnimatePresence>
-          {activeItem && activeDistrict && (
+          {cardItem && cardDistrict && (
             <motion.div
-              key={activeItem.key}
+              key={cardItem.key}
               className={c.card}
+              // Hovering or clicking the card must not steer the car
+              onPointerMove={(e) => e.stopPropagation()}
+              onPointerDown={(e) => e.stopPropagation()}
               // Sit on the opposite side of the map from the district we're in
-              data-side={activeDistrict.plaza.x < W / 2 ? "right" : "left"}
-              initial={{ opacity: 0, x: activeDistrict.plaza.x < W / 2 ? 20 : -20 }}
+              data-side={cardDistrict.plaza.x < W / 2 ? "right" : "left"}
+              initial={{ opacity: 0, x: cardDistrict.plaza.x < W / 2 ? 20 : -20 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -16 }}
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             >
-              <span className={c.cardDistrict}>{activeDistrict.name}</span>
-              <h3 className={c.cardTitle}>{activeItem.title}</h3>
-              <p className={c.cardTag}>{activeItem.tagline}</p>
+              <span className={c.cardDistrict}>{cardDistrict.name}</span>
+              <h3 className={c.cardTitle}>{cardItem.title}</h3>
+              <p className={c.cardTag}>{cardItem.tagline}</p>
               <ul className={c.cardList}>
-                {activeItem.features.map((f) => {
+                {cardItem.features.map((f) => {
                   const FIcon = f.icon;
                   return <li key={f.title}><FIcon size={14} /> {f.title}</li>;
                 })}
               </ul>
-              <button type="button" className={c.explore} onClick={() => setWarpItem(activeItem)}>
-                Explore {activeItem.title} <ArrowRight size={15} />
+              <button type="button" className={c.explore} onClick={() => setWarpItem(cardItem)}>
+                Explore {cardItem.title} <ArrowRight size={15} />
               </button>
             </motion.div>
           )}
