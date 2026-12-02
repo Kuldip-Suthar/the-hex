@@ -1,0 +1,431 @@
+/* ------------------------------------------------------------------
+   Hero motion graphic — see HeroFlow.tsx.
+   Timing: each lane loops every --cycle (8s), lanes start --lane-gap
+   (2s) apart. Within one lane's cycle:
+     0–12%   goal card glows ("sending")
+     0–30%   spark travels into the logo
+     30%     logo pulses (absorb)
+     40–70%  result spark travels out
+     68–95%  result card lights up + check
+   ------------------------------------------------------------------ */
+
+.root {
+  --k: 1;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%) scale(var(--k));
+  transform-origin: center;
+}
+
+.root[data-paused] * { animation-play-state: paused !important; }
+
+/* ---------- curves ---------- */
+.lines {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.lines path {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+/* ---------- captions ---------- */
+.caption {
+  position: absolute;
+  top: 62px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--p2-text3, var(--text-muted));
+}
+.captionLeft { left: 50px; }
+.captionRight { left: 880px; }
+
+/* ---------- cards ---------- */
+.card {
+  position: absolute;
+  width: 250px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--p2-surface, #fff) 72%, transparent);
+  border: 1px solid color-mix(in srgb, var(--p2-text, #111) 10%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  animation: var(--cycle) ease-in-out var(--d) infinite both;
+}
+.cardIn { animation-name: sendGlow; }
+.cardOut { animation-name: receiveGlow; }
+
+.icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: #8b5cf6;
+  background: color-mix(in srgb, #8b5cf6 14%, transparent);
+}
+.cardOut .icon {
+  color: #ff4d6d;
+  background: color-mix(in srgb, #ff4d6d 14%, transparent);
+}
+
+.text { display: flex; flex-direction: column; min-width: 0; }
+.label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--p2-text, var(--text-primary));
+  white-space: nowrap;
+}
+.sub {
+  font-size: 12px;
+  color: var(--p2-text2, var(--text-secondary));
+  white-space: nowrap;
+}
+
+.check {
+  margin-left: auto;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(135deg, #8b5cf6, #ff4d6d);
+  opacity: 0;
+  scale: 0.4;
+  animation: checkPop var(--cycle) cubic-bezier(0.34, 1.56, 0.64, 1) var(--d) infinite both;
+}
+
+@keyframes sendGlow {
+  0%, 14%, 100% { border-color: color-mix(in srgb, var(--p2-text, #111) 10%, transparent); box-shadow: 0 10px 30px rgba(0,0,0,0.12); }
+  5% { border-color: rgba(139, 92, 246, 0.7); box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.12), 0 10px 30px rgba(139, 92, 246, 0.25); }
+}
+@keyframes receiveGlow {
+  0%, 66%, 100% { border-color: color-mix(in srgb, var(--p2-text, #111) 10%, transparent); box-shadow: 0 10px 30px rgba(0,0,0,0.12); translate: 0 0; }
+  72% { border-color: rgba(255, 77, 109, 0.7); box-shadow: 0 0 0 4px rgba(255, 77, 109, 0.12), 0 10px 30px rgba(255, 77, 109, 0.25); translate: 4px 0; }
+  85% { border-color: rgba(255, 77, 109, 0.4); translate: 0 0; }
+}
+@keyframes checkPop {
+  0%, 68% { opacity: 0; scale: 0.4; }
+  72%, 92% { opacity: 1; scale: 1; }
+  100% { opacity: 0; scale: 0.4; }
+}
+
+/* ---------- sparks ---------- */
+.spark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  offset-rotate: 0deg;
+  offset-anchor: center;
+  offset-distance: 0%;
+  opacity: 0;
+  will-change: offset-distance, opacity;
+  animation: var(--cycle) cubic-bezier(0.55, 0, 0.35, 1) var(--d) infinite both;
+}
+.sparkIn {
+  background: #a07cf8;
+  box-shadow: 0 0 10px 3px rgba(139, 92, 246, 0.8), 0 0 24px 8px rgba(139, 92, 246, 0.35);
+  animation-name: travelIn;
+}
+.sparkOut {
+  background: #ff7a8a;
+  box-shadow: 0 0 10px 3px rgba(255, 77, 109, 0.8), 0 0 24px 8px rgba(255, 77, 109, 0.35);
+  animation-name: travelOut;
+}
+
+@keyframes travelIn {
+  0% { offset-distance: 0%; opacity: 0; scale: 0.6; }
+  4% { opacity: 1; scale: 1; }
+  30% { offset-distance: 100%; opacity: 1; scale: 0.7; }
+  33%, 100% { offset-distance: 100%; opacity: 0; scale: 0.3; }
+}
+@keyframes travelOut {
+  0%, 40% { offset-distance: 0%; opacity: 0; scale: 0.3; }
+  43% { opacity: 1; scale: 1; }
+  70% { offset-distance: 100%; opacity: 1; scale: 1; }
+  73%, 100% { offset-distance: 100%; opacity: 0; scale: 0.6; }
+}
+
+/* ---------- logo absorb pulse ---------- */
+.pulse {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  margin: -120px 0 0 -120px;
+  border-radius: 50%;
+  border: 2px solid rgba(160, 124, 248, 0.6);
+  opacity: 0;
+  /* one pulse per lane arrival: every lane-gap, offset to the 30% mark */
+  animation: absorb var(--lane-gap) ease-out calc(var(--start) + var(--cycle) * 0.3) infinite both;
+}
+@keyframes absorb {
+  0% { opacity: 0.8; scale: 0.7; }
+  60%, 100% { opacity: 0; scale: 1.35; }
+}
+
+/* ---------- status chip ---------- */
+.status {
+  position: absolute;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px 7px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--p2-surface, #fff) 80%, transparent);
+  border: 1px solid color-mix(in srgb, #8b5cf6 30%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--p2-text, var(--text-primary));
+}
+.statusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8b5cf6;
+  box-shadow: 0 0 8px #8b5cf6;
+  animation: blink 1.2s ease-in-out infinite;
+}
+@keyframes blink { 50% { opacity: 0.35; } }
+
+.statusSteps {
+  position: relative;
+  width: 64px;
+  height: 16px;
+  overflow: hidden;
+}
+.step {
+  position: absolute;
+  inset: 0;
+  line-height: 16px;
+  opacity: 0;
+  translate: 0 100%;
+  /* each step shows for one quarter of the cycle */
+  animation: stepShow var(--cycle) ease-in-out calc(var(--start) + var(--lane-gap) * var(--i)) infinite both;
+}
+@keyframes stepShow {
+  0% { opacity: 0; translate: 0 100%; }
+  3%, 22% { opacity: 1; translate: 0 0; }
+  25%, 100% { opacity: 0; translate: 0 -100%; }
+}
+
+.statusBar {
+  width: 54px;
+  height: 4px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--p2-text, #111) 10%, transparent);
+}
+.statusBar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #8b5cf6, #ff4d6d);
+  transform-origin: left;
+  animation: fill var(--lane-gap) linear var(--start) infinite both;
+}
+@keyframes fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* ---------- small screens & reduced motion ---------- */
+@media (max-width: 980px) {
+  .root { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root * { animation: none !important; }
+  .spark, .pulse { display: none; }
+  .step:first-child { opacity: 1; translate: 0 0; }
+  .statusBar span { transform: scaleX(1); }
+}
+
+/* ==================================================================
+   Compact version (≤980px) — HeroFlowMobile
+   12s cycle, each story owns one quarter (3s):
+     0–3%      goal chip slides in
+     3–11%     spark runs along the connector
+     11.5–23%  result chip pops in with a check and holds
+     25%       both swap out for the next story
+   ================================================================== */
+.mobile {
+  display: none;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 14px 14px 12px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--p2-surface, #fff) 70%, transparent);
+  border: 1px solid color-mix(in srgb, var(--p2-text, #111) 9%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 980px) {
+  .mobile { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+}
+
+.mobile[data-paused] * { animation-play-state: paused !important; }
+
+.mRow {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 44px 1fr;
+  align-items: center;
+}
+
+/* All four chips share one grid cell and take turns */
+.mSlot { display: grid; min-width: 0; }
+.mSlot > * { grid-area: 1 / 1; }
+
+.mChip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 7px 9px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  opacity: 0;
+  animation: var(--cycle) cubic-bezier(0.22, 1, 0.36, 1) calc(var(--start) + var(--lane-gap) * var(--i)) infinite both;
+}
+.mChipIn {
+  border-color: rgba(139, 92, 246, 0.35);
+  background: rgba(139, 92, 246, 0.08);
+  animation-name: mIn;
+}
+.mChipOut {
+  border-color: rgba(255, 77, 109, 0.35);
+  background: rgba(255, 77, 109, 0.08);
+  animation-name: mOut;
+}
+
+.mIcon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: #8b5cf6;
+  background: rgba(139, 92, 246, 0.14);
+}
+.mChipOut .mIcon { color: #ff4d6d; background: rgba(255, 77, 109, 0.14); }
+
+.mLabel {
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--p2-text, var(--text-primary));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mCheck {
+  flex-shrink: 0;
+  margin-left: auto;
+  width: 15px;
+  height: 15px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(135deg, #8b5cf6, #ff4d6d);
+}
+
+@keyframes mIn {
+  0% { opacity: 0; translate: -10px 0; }
+  3%, 23% { opacity: 1; translate: 0 0; }
+  25%, 100% { opacity: 0; translate: 0 0; }
+}
+@keyframes mOut {
+  0%, 11% { opacity: 0; scale: 0.85; }
+  13%, 23% { opacity: 1; scale: 1; }
+  25%, 100% { opacity: 0; scale: 1; }
+}
+
+/* Connector with a spark running left → right once per story */
+.mLink {
+  position: relative;
+  height: 2px;
+  margin: 0 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(139, 92, 246, 0.5), rgba(255, 77, 109, 0.5));
+}
+.mLink::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: -3px;
+  border: 4px solid transparent;
+  border-left: 5px solid rgba(255, 77, 109, 0.7);
+  border-right: 0;
+}
+.mSpark {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff7a8a;
+  box-shadow: 0 0 8px 2px rgba(255, 77, 109, 0.7);
+  opacity: 0;
+  animation: mSpark var(--lane-gap) ease-in-out var(--start) infinite both;
+}
+@keyframes mSpark {
+  0%, 10% { left: 0; opacity: 0; }
+  15% { opacity: 1; }
+  42% { left: calc(100% - 8px); opacity: 1; }
+  47%, 100% { left: calc(100% - 8px); opacity: 0; }
+}
+
+/* Reuses the desktop status chip pieces, laid out inline */
+.mStatus {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--p2-text, var(--text-primary));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile * { animation: none !important; }
+  .mChip[style*="--i: 0"], .mChip[style*="--i:0"] { opacity: 1; }
+  .mSpark { display: none; }
+}

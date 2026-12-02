@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="380 333 840 840">
+<defs>
+<linearGradient id="t" x1="727" y1="667" x2="886" y2="597" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#d9a3d6"/><stop offset=".45" stop-color="#7d63f0"/><stop offset="1" stop-color="#2b8ff0"/></linearGradient>
+<linearGradient id="m" x1="727" y1="753" x2="863" y2="753" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9a55ee"/><stop offset=".45" stop-color="#ee7fa6"/><stop offset="1" stop-color="#f4a39c"/></linearGradient>
+<linearGradient id="b" x1="727" y1="873" x2="882" y2="873" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a41ff0"/><stop offset=".4" stop-color="#ff1ccc"/><stop offset="1" stop-color="#ff4aa8"/></linearGradient>
+<mask id="x" maskUnits="userSpaceOnUse" x="380" y="333" width="840" height="840"><rect x="380" y="333" width="840" height="840" fill="#fff"/><path d="M868 909L1095 597H1177L965 909Z" transform="translate(26 0)"/></mask>
+</defs>
+<rect x="380" y="333" width="840" height="840" rx="170" fill="#000"/>
+<path d="M423 597H502V717H622V597H702V909H622V776H502V909H423Z" fill="#fff"/>
+<path d="M727 597H838L886 667H727Z" fill="url(#t)"/>
+<path d="M727 718H863V788H727Z" fill="url(#m)"/>
+<path d="M727 838H882L835 909H727Z" fill="url(#b)"/>
+<path d="M850 597H948L1177 909H1095Z" fill="#fff" mask="url(#x)"/>
+<path d="M868 909L1095 597H1177L965 909Z" fill="#fff"/>
+</svg>

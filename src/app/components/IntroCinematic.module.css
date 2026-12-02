@@ -1,0 +1,186 @@
+/* First-visit cinematic — see IntroCinematic.tsx.
+   Hidden unless <html data-intro> is set by the inline script in layout.tsx. */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  background: #0b0618;
+}
+:global(html[data-intro]) .intro { display: flex; }
+:global(html[data-intro="out"]) .intro {
+  animation: introOut 0.65s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  pointer-events: none;
+}
+@keyframes introOut {
+  to { opacity: 0; transform: scale(1.06); filter: blur(6px); }
+}
+/* No page scroll while it plays */
+:global(html[data-intro="play"]) { overflow: hidden; }
+
+/* ---------- scene ---------- */
+.sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #0b0618 0%, #2a0d52 32%, #7a1f7e 55%, #e0407a 70%, #ff7a4d 80%, #0b0618 80.2%);
+  animation: skyIn 1.2s ease-out both;
+}
+@keyframes skyIn { from { opacity: 0; } }
+
+.stars {
+  position: absolute;
+  inset: 0 0 45% 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent),
+    radial-gradient(1px 1px at 28% 32%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 46% 12%, #fff, transparent),
+    radial-gradient(1px 1px at 63% 26%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 78% 14%, #fff, transparent),
+    radial-gradient(1px 1px at 90% 34%, #fff, transparent),
+    radial-gradient(1px 1px at 8% 40%, #fff, transparent),
+    radial-gradient(1px 1px at 55% 40%, #fff, transparent);
+  opacity: 0.7;
+  animation: twinkle 2.4s ease-in-out infinite alternate;
+}
+@keyframes twinkle { to { opacity: 0.35; } }
+
+.sun {
+  position: absolute;
+  left: 50%;
+  top: 80%;
+  width: min(46vw, 460px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -78%;
+  background: linear-gradient(180deg, #ffe08a 0%, #ff9a5a 45%, #ff4d6d 75%, #c0287c 100%);
+  -webkit-mask: linear-gradient(#000 0 52%, transparent 0), repeating-linear-gradient(180deg, #000 0 14px, transparent 14px 22px);
+  mask: linear-gradient(#000 0 52%, transparent 0), repeating-linear-gradient(180deg, #000 0 14px, transparent 14px 22px);
+  box-shadow: 0 0 120px rgba(255, 122, 89, 0.6);
+  animation: sunRise 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes sunRise { from { translate: -50% -30%; opacity: 0; } }
+
+.horizonGlow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 78%;
+  height: 6%;
+  background: radial-gradient(60% 100% at 50% 50%, rgba(255, 122, 160, 0.9), transparent 70%);
+  filter: blur(6px);
+}
+
+.floor {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  top: 80%;
+  bottom: -10%;
+  background:
+    linear-gradient(transparent 0 calc(100% - 2px), rgba(255, 90, 200, 0.75) 0) 0 0 / 100% 46px,
+    linear-gradient(90deg, transparent 0 calc(100% - 2px), rgba(255, 90, 200, 0.75) 0) 0 0 / 70px 100%,
+    linear-gradient(180deg, #2a0d52, #0b0618);
+  transform: perspective(300px) rotateX(62deg);
+  transform-origin: top;
+  animation: drive 0.9s linear infinite;
+}
+@keyframes drive { to { background-position: 0 46px, 0 0, 0 0; } }
+
+/* ---------- title card ---------- */
+.card {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: -14vh;
+  text-align: center;
+}
+.logo {
+  filter: drop-shadow(0 0 24px rgba(255, 122, 160, 0.65)) drop-shadow(0 6px 30px rgba(0, 0, 0, 0.4));
+  animation: logoIn 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s both;
+}
+@keyframes logoIn {
+  from { opacity: 0; transform: scale(0.6) translateY(20px); filter: blur(10px); }
+}
+.tagline {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: rgba(255, 235, 250, 0.9);
+  text-shadow: 0 0 14px rgba(255, 90, 200, 0.6);
+  animation: fadeUp 0.6s ease-out 0.9s both;
+}
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } }
+
+.bar {
+  width: min(260px, 60vw);
+  height: 4px;
+  margin-top: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.15);
+  animation: fadeUp 0.5s ease-out 1s both;
+}
+.bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #8b5cf6, #ff4d6d, #ffb36b);
+  transform-origin: left;
+  animation: load 1.9s cubic-bezier(0.65, 0, 0.35, 1) 0.6s both;
+  box-shadow: 0 0 12px rgba(255, 122, 160, 0.9);
+}
+@keyframes load { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.tips {
+  position: relative;
+  height: 18px;
+  width: min(420px, 90vw);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(255, 235, 250, 0.75);
+}
+.tips span {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: tip 2.4s linear both;
+}
+.tips span:nth-child(1) { animation-delay: 1s; }
+.tips span:nth-child(2) { animation-delay: 1.55s; }
+.tips span:nth-child(3) { animation-delay: 2.1s; }
+@keyframes tip {
+  0% { opacity: 0; transform: translateY(6px); }
+  6%, 20% { opacity: 1; transform: none; }
+  26%, 100% { opacity: 0; }
+}
+.tips span:nth-child(3) { animation-name: tipLast; }
+@keyframes tipLast {
+  0% { opacity: 0; transform: translateY(6px); }
+  6%, 100% { opacity: 1; transform: none; }
+}
+
+.skip {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  z-index: 3;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}

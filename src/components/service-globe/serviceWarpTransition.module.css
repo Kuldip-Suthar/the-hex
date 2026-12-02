@@ -1,0 +1,80 @@
+/* ==================== Service Warp Transition ====================
+ * Full-screen "jump to warp" beat shown between clicking a globe card and
+ * landing on its detail section. Layered like a sci-fi hyperspace jump:
+ * a color flash, radial speed-line streaks, three expanding rings, and a
+ * core icon badge that blooms then fades — all timed to peak right around
+ * the midpoint where the actual scroll happens underneath, hidden.
+ */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--p2-bg);
+  pointer-events: none;
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 70% 70% at 50% 50%,
+    color-mix(in srgb, var(--warp-color, var(--p2-cyan)) 55%, transparent) 0%,
+    color-mix(in srgb, var(--warp-color, var(--p2-cyan)) 12%, transparent) 45%,
+    transparent 75%
+  );
+}
+
+/* Radial "speed lines" rushing outward — a conic gradient of alternating
+   transparent/tinted wedges, spun and scaled up together so the wedges
+   read as streaking rays rather than a static pinwheel. */
+.streaks {
+  position: absolute;
+  inset: -50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    color-mix(in srgb, var(--warp-color, var(--p2-cyan)) 22%, transparent) 0deg 2deg,
+    transparent 2deg 14deg
+  );
+  opacity: 0.5;
+  animation: warpStreaksSpin 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  mix-blend-mode: screen;
+}
+
+@keyframes warpStreaksSpin {
+  from {
+    transform: scale(0.3) rotate(0deg);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(2.2) rotate(35deg);
+    opacity: 0;
+  }
+}
+
+.ring {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--warp-color, var(--p2-cyan)) 70%, transparent);
+  box-shadow: 0 0 32px color-mix(in srgb, var(--warp-color, var(--p2-cyan)) 45%, transparent);
+}
+
+.core {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 24px;
+  color: var(--p2-bg);
+  background: var(--warp-color, var(--p2-cyan));
+  box-shadow: 0 0 60px color-mix(in srgb, var(--warp-color, var(--p2-cyan)) 60%, transparent);
+}

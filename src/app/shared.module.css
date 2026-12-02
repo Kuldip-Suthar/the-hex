@@ -1,0 +1,678 @@
+/* ================================================
+   PROTO2 — CLEAN MINIMAL PRO (White & Cyan Accent)
+   Shared design tokens used across all pages
+   ================================================ */
+
+/* --------- VARIABLES --------- */
+:root {
+  --p2-bg: #fafbfc;
+  --p2-surface: #ffffff;
+  --p2-surface2: #f6f8f9;
+  --p2-border: rgba(0, 0, 0, 0.06);
+  --p2-border-c: rgba(139, 92, 246, 0.35);
+
+  --p2-cyan: #8b5cf6;
+  --p2-cyan-dim: rgba(139, 92, 246, 0.08);
+  --p2-cyan-glow: 0 0 20px rgba(139, 92, 246, 0.18);
+  --p2-blue: #ff4d6d;
+
+  --p2-text: #111827;
+  --p2-text2: #5b6472;
+  --p2-text3: #9aa3af;
+
+  --p2-gradient: linear-gradient(135deg, #8b5cf6, #ff4d6d);
+  --p2-font: var(--font-outfit);
+  --p2-font2: var(--font-space);
+
+  --p2-shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.04);
+  --p2-shadow-md: 0 8px 24px rgba(17, 24, 39, 0.06), 0 2px 8px rgba(17, 24, 39, 0.04);
+  --p2-shadow-lg: 0 20px 48px rgba(17, 24, 39, 0.10), 0 8px 20px rgba(139, 92, 246, 0.08);
+
+  --p2-header-bg: rgba(250, 251, 252, 0.82);
+  --p2-mobilemenu-bg: rgba(250, 251, 252, 0.98);
+  --p2-pill-bg: rgba(255, 255, 255, 0.85);
+  --p2-hero-blend: multiply;
+
+  /* Navbar liquid-glass hover lens — mirrors the dark theme with dark edges,
+     since white highlights vanish against the light header */
+  --p2-glass-fill: rgba(17, 24, 39, 0.03);
+  --p2-glass-brightness: 0.98;
+  --p2-glass-rim-hi: rgba(17, 24, 39, 0.55);
+  --p2-glass-rim-lo: rgba(17, 24, 39, 0.14);
+  --p2-glass-specular: rgba(255, 255, 255, 0.9);
+  --p2-glass-bevel: rgba(17, 24, 39, 0.09);
+  --p2-glass-blend: normal;
+  --p2-glass-shadow:
+    0 0 0 0.5px rgba(17, 24, 39, 0.16),
+    0 8px 20px -6px rgba(17, 24, 39, 0.30),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -1px 2px rgba(17, 24, 39, 0.14);
+
+  /* Services showcase orb/glow tuning — needs less intensity on a light backdrop */
+  --p2-showcase-glow-strength: 45%;
+  --p2-showcase-glow-opacity: 0.12;
+  --p2-showcase-rim-strength: 55%;
+  --p2-showcase-orb-glow-opacity: 0.28;
+  --p2-showcase-orb-blend: multiply;
+}
+
+/* --------- DARK THEME OVERRIDES --------- */
+:root[data-theme="dark"] {
+  --p2-bg: #08090a;
+  --p2-surface: #151a22;
+  --p2-surface2: #111827;
+  --p2-border: rgba(255, 255, 255, 0.08);
+  --p2-border-c: rgba(160, 124, 248, 0.35);
+
+  --p2-cyan: #a07cf8;
+  --p2-cyan-dim: rgba(160, 124, 248, 0.1);
+  --p2-cyan-glow: 0 0 24px rgba(160, 124, 248, 0.22);
+  --p2-blue: #ff7a8a;
+
+  --p2-text: #ffffff;
+  --p2-text2: #a8b3c7;
+  --p2-text3: #6b7688;
+
+  --p2-gradient: linear-gradient(135deg, #a07cf8, #ff7a8a);
+
+  --p2-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --p2-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(160, 124, 248, 0.06);
+  --p2-shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(160, 124, 248, 0.14);
+
+  --p2-header-bg: rgba(8, 9, 10, 0.75);
+  --p2-mobilemenu-bg: rgba(13, 17, 23, 0.98);
+  --p2-pill-bg: rgba(21, 26, 34, 0.85);
+  --p2-hero-blend: normal;
+
+  --p2-glass-fill: rgba(255, 255, 255, 0.025);
+  --p2-glass-brightness: 1.18;
+  --p2-glass-rim-hi: rgba(255, 255, 255, 0.75);
+  --p2-glass-rim-lo: rgba(255, 255, 255, 0.18);
+  --p2-glass-specular: rgba(255, 255, 255, 0.28);
+  --p2-glass-bevel: rgba(255, 255, 255, 0.10);
+  --p2-glass-blend: screen;
+  --p2-glass-shadow:
+    0 0 0 0.5px rgba(255, 255, 255, 0.08),
+    0 8px 20px -6px rgba(0, 0, 0, 0.8),
+    inset 0 1px 1px rgba(255, 255, 255, 0.18),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.4);
+
+  /* Services showcase orb/glow tuning — mix-blend-screen glows nicely on a near-black backdrop */
+  --p2-showcase-glow-strength: 30%;
+  --p2-showcase-glow-opacity: 0.2;
+  --p2-showcase-rim-strength: 45%;
+  --p2-showcase-orb-glow-opacity: 0.5;
+  --p2-showcase-orb-blend: screen;
+}
+
+/* --------- BASE --------- */
+.root {
+  position: relative;
+  min-height: 100vh;
+  background: var(--p2-bg);
+  color: var(--p2-text);
+  font-family: var(--p2-font);
+  font-size: 15px;
+  transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+}
+
+/* Applied to <html> for ~300ms while the theme is switching so every
+   themed surface (cards, borders, shadows, icons, text) cross-fades
+   together instead of snapping. Removed afterward so it never fights
+   unrelated hover/entrance transitions. */
+:global(.theme-transitioning) * {
+  transition:
+    background-color 0.3s ease-in-out,
+    border-color 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out,
+    color 0.3s ease-in-out,
+    fill 0.3s ease-in-out,
+    stroke 0.3s ease-in-out !important;
+}
+
+/* --------- AMBIENT BACKGROUND --------- */
+.ambientBg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--p2-bg);
+  overflow: hidden;
+  transition: background-color 0.3s ease-in-out;
+}
+
+/* Layer 1 — large soft mesh gradients, very low opacity, slow drift */
+.meshLayer {
+  position: absolute;
+  inset: -10%;
+  background:
+    radial-gradient(ellipse 55% 42% at 12% 6%, rgba(139,92,246,0.08) 0%, transparent 62%),
+    radial-gradient(ellipse 48% 38% at 90% 12%, rgba(255,77,109,0.06) 0%, transparent 62%),
+    radial-gradient(ellipse 50% 40% at 22% 92%, rgba(139,92,246,0.055) 0%, transparent 62%),
+    radial-gradient(ellipse 45% 36% at 95% 85%, rgba(255,77,109,0.05) 0%, transparent 62%),
+    radial-gradient(ellipse 60% 45% at 50% 45%, rgba(139,92,246,0.03) 0%, transparent 65%);
+  animation: meshDrift 42s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes meshDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-1.5%, 1.5%, 0) scale(1.03); }
+}
+
+/* Layer 2 — faint dot-grid */
+.gridLayer {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(17,24,39,0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, black 0%, transparent 80%);
+  mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, black 0%, transparent 80%);
+  transition: background-image 0.3s ease-in-out;
+}
+
+:global([data-theme="dark"]) .gridLayer {
+  background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+}
+
+/* Layer 3 — thin circuit-inspired curved paths, static */
+.circuitLayer {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='620' viewBox='0 0 900 620' fill='none'%3E%3Cpath d='M-20 90 C 140 90, 160 40, 300 40 S 460 120, 600 120 780 60, 920 60' stroke='%238B5CF6' stroke-opacity='0.05' stroke-width='1'/%3E%3Cpath d='M-20 300 C 120 300, 150 360, 280 360 S 440 260, 580 260 760 340, 920 340' stroke='%23FF4D6D' stroke-opacity='0.045' stroke-width='1'/%3E%3Cpath d='M-20 520 C 160 520, 180 470, 340 470 S 520 560, 680 560 800 500, 920 500' stroke='%238B5CF6' stroke-opacity='0.04' stroke-width='1'/%3E%3Ccircle cx='300' cy='40' r='2.5' fill='%238B5CF6' fill-opacity='0.12'/%3E%3Ccircle cx='600' cy='120' r='2.5' fill='%23FF4D6D' fill-opacity='0.1'/%3E%3Ccircle cx='280' cy='360' r='2.5' fill='%23FF4D6D' fill-opacity='0.1'/%3E%3Ccircle cx='680' cy='560' r='2.5' fill='%238B5CF6' fill-opacity='0.1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 900px 620px;
+  transition: opacity 0.3s ease-in-out;
+}
+
+:global([data-theme="dark"]) .circuitLayer {
+  opacity: 0.75;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meshLayer, .sectionGlow::before {
+    animation: none;
+  }
+}
+
+/* --------- NAV / HEADER --------- */
+.header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  background: var(--p2-header-bg);
+  border-bottom: 1px solid var(--p2-border);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.headerInner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.logo { text-decoration: none; display: flex; align-items: center; flex-shrink: 0; }
+
+.nav { display: flex; gap: 2px; position: relative; }
+
+/* Liquid-glass lens — a clear piece of glass that floats OVER a label. Shared
+   by the navbar (sliding lens) and LiquidGlassButton (home buttons). In Chromium the
+   real work is done by the SVG refraction filter set inline (magnified center,
+   bent rim, colour fringing); these styles only add the light catching the glass. */
+.glassLens {
+  --glass-x: 30%;
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: 999px;
+  background: var(--p2-glass-fill);
+  /* No blur: the label underneath must stay crisp, like the iOS lens */
+  backdrop-filter: saturate(150%) brightness(var(--p2-glass-brightness));
+  -webkit-backdrop-filter: saturate(150%) brightness(var(--p2-glass-brightness));
+  box-shadow: var(--p2-glass-shadow);
+  transform-origin: center;
+  will-change: transform, width, opacity;
+}
+
+/* Hairline specular rim — light wraps the top-left and bottom-right edges and
+   fades out along the sides, instead of a uniform border */
+.glassLens::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from 200deg,
+    var(--p2-glass-rim-hi) 0deg,
+    var(--p2-glass-rim-lo) 60deg,
+    transparent 110deg,
+    var(--p2-glass-rim-lo) 150deg,
+    var(--p2-glass-rim-hi) 180deg,
+    var(--p2-glass-rim-lo) 240deg,
+    transparent 290deg,
+    var(--p2-glass-rim-lo) 330deg,
+    var(--p2-glass-rim-hi) 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+/* Soft inner bevel glow + a specular glint that drifts with the cursor */
+.glassLens::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(30% 36% at var(--glass-x) 6%, var(--p2-glass-specular) 0%, transparent 75%),
+    radial-gradient(closest-side, transparent 72%, var(--p2-glass-bevel) 100%);
+  background-size: 100% 100%, 100% 100%;
+  mix-blend-mode: var(--p2-glass-blend);
+}
+
+/* Navbar lens: springs between links, overhanging them slightly */
+.navGlass {
+  top: -5px;
+  bottom: -5px;
+  left: 0;
+}
+
+/* Chromium magnifies the label optically; elsewhere fake it with a scale */
+.navLink {
+  padding: 8px 14px;
+  color: var(--p2-text2);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 999px;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  transform-origin: center;
+  transition: color 0.2s, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Magnify the label under the lens with a real transform — the browser
+   re-renders the text sharply (unlike a bitmap refraction) */
+.navLink:hover { transform: scale(1.1); }
+
+.navLink::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 5px;
+  height: 1.5px;
+  background: var(--p2-cyan);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.navLink:hover { color: var(--p2-text); }
+
+.navLinkActive {
+  color: var(--p2-cyan);
+}
+
+.navLinkActive::after { transform: scaleX(1); }
+/* Hide the underline while the lens sits on the link — keeps it clean */
+.navLink:hover::after { transform: scaleX(0); }
+.navLinkActive:hover { color: var(--p2-cyan); }
+
+.headerCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  background: var(--p2-gradient);
+  background-size: 160% 160%;
+  background-position: 0% 50%;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: background-position 0.4s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: var(--p2-cyan-glow);
+  white-space: nowrap;
+}
+
+.headerCta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 24px rgba(139,92,246,0.32);
+  background-position: 100% 50%;
+}
+
+.headerCta:active { transform: translateY(0) scale(0.97); }
+
+.menuBtn {
+  display: none;
+  padding: 8px;
+  background: var(--p2-surface2);
+  border: 1px solid var(--p2-border);
+  border-radius: 8px;
+  color: var(--p2-text);
+  cursor: pointer;
+}
+
+.mobileMenu {
+  border-top: 1px solid var(--p2-border);
+  background: var(--p2-mobilemenu-bg);
+  padding: 16px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.mobileLink {
+  padding: 11px 14px;
+  color: var(--p2-text2);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 10px;
+  border-bottom: 1px solid var(--p2-border);
+  transition: all 0.2s;
+}
+
+.mobileLink:hover { color: var(--p2-cyan); background: var(--p2-cyan-dim); }
+
+/* --------- WRAPPER --------- */
+.wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 2;
+}
+
+/* --------- PAGE HERO (inner pages) --------- */
+.pageHero {
+  padding: 120px 0 60px;
+  border-bottom: 1px solid var(--p2-border);
+  position: relative;
+  z-index: 2;
+}
+
+.pageTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: var(--p2-cyan-dim);
+  border: 1px solid var(--p2-border-c);
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--p2-cyan);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.pageTitle {
+  font-size: clamp(28px, 3.4vw, 44px);
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  color: var(--p2-text);
+  margin-bottom: 14px;
+}
+
+.pageTitleCyan {
+  background: var(--p2-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.pageSubtitle {
+  font-size: 15px;
+  color: var(--p2-text2);
+  line-height: 1.65;
+  max-width: 560px;
+}
+
+/* --------- SHARED SECTION --------- */
+.section {
+  padding: 72px 0;
+  position: relative;
+  z-index: 2;
+}
+
+.sectionTag {
+  display: inline-block;
+  padding: 5px 12px;
+  background: var(--p2-cyan-dim);
+  border: 1px solid var(--p2-border-c);
+  border-radius: 50px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--p2-cyan);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.sectionTitle {
+  font-size: clamp(22px, 2.6vw, 34px);
+  font-weight: 900;
+  letter-spacing: -1px;
+  line-height: 1.15;
+  color: var(--p2-text);
+  margin-bottom: 12px;
+}
+
+.cyanText {
+  background: var(--p2-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.sectionSub {
+  font-size: 15px;
+  color: var(--p2-text2);
+  line-height: 1.65;
+  max-width: 560px;
+}
+
+.sectionHead {
+  margin-bottom: 44px;
+}
+
+/* --------- GLASS CARD --------- */
+.glassCard {
+  position: relative;
+  background: var(--p2-surface);
+  border: 1px solid var(--p2-border);
+  border-radius: 18px;
+  box-shadow: var(--p2-shadow-sm);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.glassCard::before {
+  content: none;
+}
+
+.glassCard::after {
+  content: none;
+}
+
+.glassCard:hover {
+  transform: translateY(-8px);
+  border-color: rgba(139,92,246,0.4);
+  box-shadow: var(--p2-shadow-lg);
+}
+
+/* --------- BUTTONS --------- */
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 24px;
+  background: var(--p2-gradient);
+  background-size: 160% 160%;
+  background-position: 0% 50%;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 50px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, background-position 0.4s ease;
+  box-shadow: 0 4px 16px rgba(139,92,246,0.22), 0 1px 2px rgba(17,24,39,0.06);
+}
+
+.btnPrimary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(139,92,246,0.3), 0 2px 6px rgba(17,24,39,0.08);
+  background-position: 100% 50%;
+}
+.btnPrimary:active { transform: translateY(0) scale(0.97); }
+.btnPrimary svg { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+.btnPrimary:hover svg { transform: translateX(3px); }
+
+.btnOutline {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 24px;
+  background: transparent;
+  color: var(--p2-text);
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 50px;
+  text-decoration: none;
+  border: 1px solid var(--p2-border);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btnOutline:hover { border-color: var(--p2-cyan); color: var(--p2-cyan); background: var(--p2-cyan-dim); transform: translateY(-2px); }
+.btnOutline:active { transform: translateY(0) scale(0.97); }
+.btnOutline svg { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+.btnOutline:hover svg { transform: translateX(3px); }
+
+/* --------- CTA HIGHLIGHT (soft tinted box used on inner-page CTAs) --------- */
+.ctaHighlight {
+  text-align: center;
+  padding: 60px 40px;
+  background: var(--p2-cyan-dim);
+  border: 1px solid var(--p2-border-c);
+  border-radius: 24px;
+  transition: background-color 0.3s ease-in-out, border-color 0.3s ease-in-out;
+}
+
+/* --------- FOOTER --------- */
+.footer {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid var(--p2-border);
+  padding: 72px 0 36px;
+}
+
+.footerGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.4fr;
+  gap: 48px;
+  margin-bottom: 56px;
+}
+
+.footerBrand { display: flex; flex-direction: column; gap: 18px; }
+
+.footerTagline {
+  font-size: 14px;
+  color: var(--p2-text2);
+  line-height: 1.7;
+  max-width: 280px;
+}
+
+.footerCol { display: flex; flex-direction: column; gap: 10px; }
+
+.footerCol h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--p2-text);
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.footerColLink {
+  font-size: 14px;
+  color: var(--p2-text2);
+  text-decoration: none;
+  transition: color 0.2s, transform 0.2s;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.5;
+  width: fit-content;
+}
+
+.footerColLink:hover { color: var(--p2-cyan); transform: translateX(3px); }
+
+.footerBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 28px;
+  border-top: 1px solid var(--p2-border);
+  font-size: 13px;
+  color: var(--p2-text3);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footerBottomLinks { display: flex; gap: 24px; }
+.footerBottomLinks a { color: var(--p2-text3); text-decoration: none; }
+.footerBottomLinks a:hover { color: var(--p2-text2); }
+
+/* --------- RESPONSIVE --------- */
+@media (max-width: 1024px) {
+  .footerGrid { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+
+@media (max-width: 768px) {
+  .nav { display: none; }
+  .menuBtn { display: flex; }
+  .headerInner .headerCta { display: none; }
+  .headerThemeToggle { display: none; }
+  .footerGrid { grid-template-columns: 1fr; gap: 28px; }
+}
+
+/* --------- THEME TOGGLE ROW (mobile menu) --------- */
+.mobileThemeRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px 4px;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--p2-text2);
+}

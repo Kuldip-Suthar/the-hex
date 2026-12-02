@@ -1,0 +1,227 @@
+/* Contact Page */
+
+.contactGrid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+/* --------- FORM --------- */
+.form {
+  background: var(--p2-surface);
+  border: 1px solid var(--p2-border);
+  border-radius: 20px;
+  padding: 32px;
+}
+
+.formTitle {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--p2-text);
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+}
+
+.formSub {
+  font-size: 13px;
+  color: var(--p2-text2);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--p2-text2);
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding: 11px 14px;
+  background: var(--p2-surface2);
+  border: 1px solid var(--p2-border);
+  border-radius: 10px;
+  color: var(--p2-text);
+  font-family: var(--p2-font);
+  font-size: 13px;
+  transition: all 0.2s;
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--p2-cyan);
+  background: var(--p2-surface);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--p2-text3);
+}
+
+select.input {
+  cursor: pointer;
+}
+
+/* --------- SUCCESS STATE --------- */
+.successBox {
+  background: var(--p2-cyan-dim);
+  border: 1px solid var(--p2-border-c);
+  border-radius: 20px;
+  padding: 48px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.successBox h3 {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--p2-text);
+}
+
+.successBox p {
+  font-size: 13px;
+  color: var(--p2-text2);
+  line-height: 1.65;
+  max-width: 360px;
+  margin-bottom: 8px;
+}
+
+/* --------- INFO COLUMN --------- */
+.infoCol {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.infoTitle {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--p2-text);
+  margin-bottom: 2px;
+}
+
+.quickContact {
+  background: var(--p2-surface);
+  border: 1px solid var(--p2-border);
+  border-radius: 16px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contactLine {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  padding: 8px;
+  border-radius: 10px;
+  transition: background 0.2s;
+}
+
+.contactLine:hover { background: var(--p2-cyan-dim); }
+
+.contactLineIcon {
+  width: 36px; height: 36px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: var(--p2-cyan-dim);
+  color: var(--p2-cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contactLineLbl {
+  font-size: 11px;
+  color: var(--p2-text2);
+  margin-bottom: 2px;
+}
+
+.contactLineVal {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--p2-text);
+}
+
+/* --------- RESPONSE TIME --------- */
+.responseTime {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 16px;
+  background: var(--p2-cyan-dim);
+  border: 1px solid var(--p2-border-c);
+  border-radius: 12px;
+  font-size: 12px;
+  color: var(--p2-text2);
+  line-height: 1.55;
+}
+
+.responseTimeDot {
+  width: 7px; height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--p2-cyan);
+  box-shadow: 0 0 6px var(--p2-cyan);
+}
+
+.responseTime strong { color: var(--p2-text); }
+
+/* --------- RESPONSIVE --------- */
+@media (max-width: 900px) {
+  .contactGrid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .form { padding: 22px; }
+  .formRow { grid-template-columns: 1fr; }
+}
+
+/* Shown when arriving from "Choose Your Mission" */
+.missionBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--p2-text);
+  background: linear-gradient(90deg, rgba(139, 92, 246, 0.14), rgba(255, 77, 109, 0.14));
+  border: 1px solid rgba(139, 92, 246, 0.35);
+}
+.missionBadge strong { font-weight: 800; }
+.missionDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8b5cf6, #ff4d6d);
+  box-shadow: 0 0 8px rgba(255, 77, 109, 0.7);
+}

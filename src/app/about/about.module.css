@@ -1,0 +1,491 @@
+/* About Us Page 3D Depth CSS Module */
+
+/* --------- 3D DEPTH HERO --------- */
+.depthHeroWrapper {
+  position: relative;
+  width: 100%;
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  /* Theme-aware: soft brand glow fading into the page background */
+  background:
+    radial-gradient(circle at 50% 30%, rgba(139, 92, 246, 0.12) 0%, transparent 55%),
+    radial-gradient(circle at 80% 85%, rgba(255, 77, 109, 0.07) 0%, transparent 45%),
+    var(--p2-bg);
+  padding: 80px 0 60px;
+}
+
+.depthStage {
+  position: relative;
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Neon Spatial Rings */
+.neonSpatialRingOuter {
+  position: absolute;
+  width: 680px;
+  height: 680px;
+  border-radius: 50%;
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  box-shadow: 0 0 60px rgba(139, 92, 246, 0.15), inset 0 0 60px rgba(139, 92, 246, 0.15);
+  pointer-events: none;
+}
+
+.neonSpatialRingInner {
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  border: 1px dashed rgba(139, 92, 246, 0.35);
+  pointer-events: none;
+}
+
+/* Floating 3D Motion Badges */
+.floatingSpatialBadge {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border-radius: 50px;
+  background: color-mix(in srgb, var(--p2-surface) 85%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--p2-border-c);
+  box-shadow: var(--p2-shadow-md), 0 0 25px rgba(139, 92, 246, 0.12);
+  pointer-events: none;
+}
+
+.badgeLeft {
+  top: 15%;
+  left: -20px;
+}
+
+.badgeRight {
+  bottom: 20%;
+  right: -20px;
+}
+
+.floatingSpatialBadge strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--p2-text);
+}
+
+.floatingSpatialBadge span {
+  display: block;
+  font-size: 11px;
+  color: var(--p2-text3);
+}
+
+.cyanIcon {
+  color: var(--p2-cyan);
+  flex-shrink: 0;
+}
+
+/* 3D Zooming Content Layer */
+.depthContentBox {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  max-width: 780px;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  padding: 0 20px;
+}
+
+.heroTagBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--p2-cyan);
+  border: 1px solid var(--p2-border-c);
+  background: var(--p2-cyan-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 24px;
+}
+
+.depthHeroTitle {
+  font-size: clamp(34px, 4.5vw, 56px);
+  font-weight: 900;
+  color: var(--p2-text);
+  line-height: 1.12;
+  letter-spacing: -1.2px;
+  margin-bottom: 20px;
+}
+
+.depthHeroSubtitle {
+  font-size: 16.5px;
+  color: var(--p2-text2);
+  line-height: 1.7;
+  margin-bottom: 36px;
+  max-width: 660px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.scrollDownIndicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: var(--font-space);
+  color: var(--p2-text3);
+  letter-spacing: 0.5px;
+}
+
+/* --------- STATS STRIP --------- */
+.statsStripGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding: 40px 32px;
+  background: var(--p2-surface);
+  border: 1px solid var(--p2-border-c);
+  border-radius: 24px;
+  box-shadow: var(--p2-shadow-lg);
+  margin-top: -50px;
+  position: relative;
+  z-index: 20;
+}
+
+.statItem {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.statIconWrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--p2-cyan-dim);
+  border: 1px solid var(--p2-border-c);
+  color: var(--p2-cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.statVal {
+  font-size: 21px;
+  font-weight: 900;
+  color: var(--p2-text);
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+}
+
+.statLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--p2-text2);
+}
+
+/* --------- MISSION & VISION --------- */
+.missionVisionGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 80px;
+}
+
+.missionCard {
+  position: relative;
+  background: var(--p2-surface);
+  border: 1px solid var(--p2-border);
+  border-radius: 24px;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--p2-shadow-sm);
+  transition: transform 0.35s ease, border-color 0.35s ease;
+}
+
+.missionCard:hover {
+  transform: translateY(-6px);
+  border-color: var(--p2-border-c);
+}
+
+.missionTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--p2-cyan);
+  border: 1px solid var(--p2-border-c);
+  background: var(--p2-cyan-dim);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  width: fit-content;
+}
+
+.missionTitle {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--p2-text);
+  margin-bottom: 12px;
+}
+
+.missionDesc {
+  font-size: 14.5px;
+  color: var(--p2-text2);
+  line-height: 1.75;
+}
+
+/* --------- CORE VALUES 3D STACK --------- */
+.coreValuesStage {
+  position: relative;
+  perspective: 1200px;
+  margin-bottom: 80px;
+}
+
+.coreValuesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.valueDepthCard {
+  position: relative;
+  background: var(--p2-surface);
+  border: 1px solid var(--p2-border);
+  border-radius: 24px;
+  padding: 32px 26px;
+  transform-style: preserve-3d;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: var(--p2-shadow-sm);
+  overflow: hidden;
+}
+
+.valueDepthCard:hover {
+  border-color: var(--p2-cyan);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4), 0 0 30px rgba(139, 92, 246, 0.2);
+}
+
+.valueCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.valueIndexNum {
+  font-size: 24px;
+  font-weight: 900;
+  font-family: var(--font-space);
+  color: var(--p2-cyan);
+  opacity: 0.8;
+}
+
+.valueIconWrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--p2-cyan-dim);
+  border: 1px solid var(--p2-border-c);
+  color: var(--p2-cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.valueTitle {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--p2-text);
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.valueDesc {
+  font-size: 13.5px;
+  color: var(--p2-text2);
+  line-height: 1.7;
+}
+
+.valueBottomGlow {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--p2-gradient);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.valueDepthCard:hover .valueBottomGlow {
+  opacity: 1;
+}
+
+/* --------- TECH INDEX PROFICIENCY BARS --------- */
+.techIndexSection {
+  background: var(--p2-surface2);
+  border-top: 1px solid var(--p2-border);
+  border-bottom: 1px solid var(--p2-border);
+  padding: 80px 0;
+}
+
+.techGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.techCard {
+  background: var(--p2-surface);
+  border: 1px solid var(--p2-border);
+  border-radius: 20px;
+  padding: 24px 28px;
+}
+
+.techTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.techName {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--p2-text);
+}
+
+.techPercent {
+  font-size: 14px;
+  font-weight: 900;
+  font-family: var(--font-space);
+  color: var(--p2-cyan);
+}
+
+.techCategory {
+  font-size: 11.5px;
+  color: var(--p2-text3);
+  margin-bottom: 14px;
+  display: block;
+}
+
+.progressTrack {
+  width: 100%;
+  height: 8px;
+  border-radius: 10px;
+  background: var(--p2-surface2);
+  overflow: hidden;
+  border: 1px solid var(--p2-border);
+}
+
+.progressBarFill {
+  height: 100%;
+  border-radius: 10px;
+  background: var(--p2-gradient);
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.6);
+  transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --------- CULTURE & DIARIES --------- */
+.cultureContainer {
+  background: var(--p2-surface);
+  border: 1px solid var(--p2-border);
+  border-radius: 28px;
+  padding: 44px;
+  text-align: center;
+  box-shadow: var(--p2-shadow-md);
+  margin-bottom: 80px;
+}
+
+.cultureTitle {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--p2-text);
+  margin-bottom: 12px;
+}
+
+.cultureSub {
+  font-size: 15px;
+  color: var(--p2-text2);
+  max-width: 600px;
+  margin: 0 auto 36px;
+  line-height: 1.7;
+}
+
+.culturePillsRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.culturePill {
+  padding: 10px 20px;
+  border-radius: 50px;
+  background: var(--p2-surface2);
+  border: 1px solid var(--p2-border-c);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--p2-text);
+}
+
+/* --------- RESPONSIVE BREAKPOINTS --------- */
+@media (max-width: 1024px) {
+  .statsStripGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .coreValuesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .techGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .depthHeroWrapper {
+    min-height: auto;
+    padding: 60px 0 40px;
+  }
+
+  .floatingSpatialBadge {
+    display: none; /* Hide floating pins on small phones for readability */
+  }
+
+  .statsStripGrid {
+    grid-template-columns: 1fr;
+    margin-top: 20px;
+  }
+
+  .missionVisionGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .coreValuesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .cultureContainer {
+    padding: 28px 20px;
+  }
+}

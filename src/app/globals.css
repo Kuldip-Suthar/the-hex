@@ -1,0 +1,232 @@
+/* ===========================
+   HEX STUDIO - GLOBAL CSS
+   =========================== */
+
+@import "tailwindcss";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --font-outfit: "Outfit", sans-serif;
+  --font-space: "Space Grotesk", sans-serif;
+
+  /* Brand Colors */
+  --brand-cyan: #8b5cf6;
+  --brand-blue: #ff4d6d;
+  --brand-purple: #a855f7;
+  --brand-gradient: linear-gradient(135deg, #8b5cf6, #ff4d6d);
+
+  /* Light Theme */
+  --dark-bg: #fafbfc;
+  --dark-surface: #ffffff;
+  --dark-surface-2: #f6f8f9;
+  --dark-border: rgba(0, 0, 0, 0.06);
+  --dark-border-hover: rgba(139, 92, 246, 0.4);
+
+  /* Glass */
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-bg-light: rgba(17, 24, 39, 0.03);
+  --glass-border: rgba(0, 0, 0, 0.06);
+  --glass-shadow: 0 8px 40px rgba(17, 24, 39, 0.08);
+
+  /* Typography */
+  --text-primary: #111827;
+  --text-secondary: #5b6472;
+  --text-muted: #9aa3af;
+
+  /* Effects */
+  --glow-cyan: 0 0 30px rgba(139, 92, 246, 0.18);
+  --glow-blue: 0 0 30px rgba(255, 77, 109, 0.18);
+  --glow-strong: 0 0 60px rgba(139, 92, 246, 0.14), 0 0 120px rgba(255, 77, 109, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-outfit);
+  background: var(--p2-bg, var(--dark-bg));
+  color: var(--p2-text, var(--text-primary));
+  overflow-x: hidden;
+  line-height: 1.6;
+  transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--dark-surface);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--brand-cyan), var(--brand-blue));
+  border-radius: 3px;
+}
+
+/* Selection */
+::selection {
+  background: rgba(139, 92, 246, 0.25);
+  color: #111827;
+}
+
+/* Shared Utilities */
+.wrapper {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.gradient-text {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 16px;
+}
+
+.brand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: var(--brand-gradient);
+  color: white;
+  font-family: var(--font-outfit);
+  font-weight: 600;
+  font-size: 15px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.brand-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.brand-btn:hover::before {
+  opacity: 1;
+}
+
+.brand-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glow-cyan);
+}
+
+.outline-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 28px;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-outfit);
+  font-weight: 600;
+  font-size: 15px;
+  border: 1px solid var(--dark-border);
+  border-radius: 50px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.outline-btn:hover {
+  border-color: var(--brand-cyan);
+  color: var(--brand-cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+/* Noise texture overlay */
+.noise::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes slide-up {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ==================================================================
+   THEME SWITCH — "wind sweep" (View Transitions API)
+   ThemeToggle sets html[data-theme-anim="wind"] and wraps the theme change
+   in document.startViewTransition(). The new theme blows in from the right
+   behind a wavy, gusting front (public/theme-wind-mask.svg) while the old
+   one is pushed left and softens, as if blown off the page.
+   ================================================================== */
+html[data-theme-anim="wind"]::view-transition-old(root),
+html[data-theme-anim="wind"]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation-duration: 1.15s;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  animation-fill-mode: both;
+}
+
+html[data-theme-anim="wind"]::view-transition-new(root) {
+  -webkit-mask-image: url("/theme-wind-mask.svg");
+  mask-image: url("/theme-wind-mask.svg");
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation-name: windIn;
+}
+
+html[data-theme-anim="wind"]::view-transition-old(root) {
+  animation-name: windOut;
+}
+
+@keyframes windIn {
+  from { -webkit-mask-position: 0% 0; mask-position: 0% 0; }
+  to { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+}
+
+@keyframes windOut {
+  from { transform: translateX(0); filter: blur(0); }
+  to { transform: translateX(-4%); filter: blur(3px); }
+}

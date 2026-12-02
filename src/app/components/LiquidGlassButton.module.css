@@ -1,0 +1,210 @@
+/* ================================================
+   LIQUID GLASS BUTTON
+   The host class (e.g. shared .btnPrimary) keeps size, radius, type and
+   spacing; its fill, border and shadow are replaced by the shared navbar
+   lens (.glassLens in shared.module.css), shown at rest over the label.
+   ================================================ */
+
+/* Radius of the primary-colour liquid; registered so it can be transitioned */
+@property --lg-fill {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* Triple class beats the host class and its :hover rules regardless of CSS order.
+   isolation: the liquid (z-index:-1) stays above the button's background but
+   below the label, while the lens (positioned, later) paints over both. */
+.btn.btn.btn {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  transition:
+    color 0.35s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn.btn.btn[data-label="theme"] {
+  color: var(--p2-text);
+}
+
+/* Native pointer here — the site's custom cursor hides itself over the glass */
+.btn.btn,
+.btn.btn * {
+  cursor: pointer !important;
+}
+
+/* Lens fills the button exactly, following its corner radius */
+.btn .lens {
+  inset: 0;
+  border-radius: inherit;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ---- Primary-colour liquid (hover) ---- */
+.liquid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Overhangs by 24px (LIQUID_BLEED in the component) so the edge warp never
+   pulls transparency in from the sides — with room to spare where a browser
+   scales the displacement by the device pixel ratio */
+.liquidWave {
+  position: absolute;
+  inset: -24px;
+}
+
+.liquidFill {
+  position: absolute;
+  inset: 0;
+  background: var(--p2-gradient);
+  background-size: 160% 160%;
+  background-position: 0% 50%;
+  -webkit-mask-image: radial-gradient(
+    circle var(--lg-fill) at var(--lg-lx, 50%) var(--lg-ly, 50%),
+    #000 95%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(circle var(--lg-fill) at var(--lg-lx, 50%) var(--lg-ly, 50%), #000 95%, transparent 100%);
+  /* Draining back out toward the exit point */
+  transition:
+    --lg-fill 0.55s cubic-bezier(0.45, 0, 0.55, 1),
+    background-position 0.6s ease;
+}
+
+/* Solid, unwarped fill: fades in after the spread, vanishes instantly on leave
+   (so the drain is still visible) */
+.liquidSolid {
+  position: absolute;
+  inset: 0;
+  background: var(--p2-gradient);
+  background-size: 160% 160%;
+  background-position: 100% 50%;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+/* The dark-theme lens brightens what's under it; keep the liquid from going neon */
+:global([data-theme="dark"]) .liquidSolid,
+:global([data-theme="dark"]) .liquidFill {
+  filter: brightness(0.86) saturate(0.92);
+}
+
+/* Soft light across the top of the liquid, so it reads as a fluid with volume */
+.liquidSolid::after,
+.liquidFill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(70% 55% at 50% 4%, rgba(255, 255, 255, 0.32) 0%, transparent 70%),
+    radial-gradient(60% 50% at 50% 110%, rgba(46, 16, 101, 0.25) 0%, transparent 70%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* Filling: surges in fast, then settles */
+  .btn:hover .liquidFill {
+    --lg-fill: var(--lg-fill-max, 420px);
+    background-position: 100% 50%;
+    transition:
+      --lg-fill 0.8s cubic-bezier(0.33, 0.6, 0.3, 1),
+      background-position 1.4s ease;
+  }
+  /* Turn white as the liquid arrives under the text, not before — otherwise
+     white text sits on the still-clear glass for a moment (light theme) */
+  .btn:hover .liquidSolid {
+    opacity: 1;
+    transition: opacity 0.3s ease 0.55s;
+  }
+  .btn.btn.btn[data-label="theme"]:hover {
+    color: #fff;
+    transition:
+      color 0.3s ease 0.22s,
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  /* The glass picks up a soft glow of the colour inside it */
+  .btn:hover .lens {
+    box-shadow:
+      var(--p2-glass-shadow),
+      0 10px 26px -8px rgba(139, 92, 246, 0.55);
+  }
+}
+
+/* Selected state: the liquid stays full (fills from the click point when it
+   becomes active, drains when another item takes over) */
+.btn[data-active] .liquidFill {
+  --lg-fill: var(--lg-fill-max, 420px);
+  background-position: 100% 50%;
+  transition:
+    --lg-fill 0.8s cubic-bezier(0.33, 0.6, 0.3, 1),
+    background-position 1.4s ease;
+}
+.btn[data-active] .liquidSolid {
+  opacity: 1;
+  transition: opacity 0.3s ease 0.55s;
+}
+.btn.btn.btn[data-label="theme"][data-active] {
+  color: #fff;
+}
+.btn[data-active] .lens {
+  box-shadow:
+    var(--p2-glass-shadow),
+    0 10px 26px -8px rgba(139, 92, 246, 0.55);
+}
+
+.btn:focus-visible .liquidFill {
+  --lg-fill: 420px;
+  background-position: 100% 50%;
+}
+.btn:focus-visible .liquidSolid {
+  opacity: 1;
+  transition: opacity 0.3s ease 0.55s;
+}
+.btn.btn.btn[data-label="theme"]:focus-visible {
+  color: #fff;
+}
+
+/* Press: the glass gives a little, like the navbar lens */
+.btn:active .lens {
+  transform: scale(0.96);
+}
+
+.btn[aria-disabled="true"] {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* SVG <defs> holder: out of flow so it never becomes a flex item or adds gap */
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn .lens {
+    transition: none;
+  }
+  /* No spreading — the colour simply fades in */
+  .liquidFill,
+  .btn:hover .liquidFill {
+    --lg-fill: 420px;
+    transition: opacity 0.3s ease;
+  }
+  .liquidFill {
+    opacity: 0;
+  }
+  .btn:hover .liquidFill,
+  .btn:focus-visible .liquidFill {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,333 @@
+/* Services Page Styles */
+
+.serviceSection {
+  position: relative;
+  padding: 88px 0;
+  border-top: 1px solid var(--p2-border);
+  scroll-margin-top: 100px;
+  overflow: hidden;
+  background: var(--p2-surface2);
+}
+
+.serviceSectionAlt {
+  background: var(--p2-bg);
+}
+
+/* Ambient Radial Glow Blob behind each service section */
+.ambientServiceGlow {
+  position: absolute;
+  top: 10%;
+  right: -5%;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* --------- HERO SHOWCASE BLOCK --------- */
+.serviceHero {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 860px;
+  margin: 0 auto 64px;
+}
+
+.heroBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  margin-bottom: 20px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+}
+
+.heroBadge:hover {
+  transform: translateY(-2px);
+}
+
+.heroTitle {
+  font-size: clamp(30px, 4vw, 52px);
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  color: var(--p2-text);
+  margin-bottom: 20px;
+}
+
+.heroDescCard {
+  background: var(--p2-surface);
+  border: 1px solid var(--p2-border);
+  border-radius: 20px;
+  padding: 24px 32px;
+  box-shadow: var(--p2-shadow-md);
+  backdrop-filter: blur(16px);
+  max-width: 780px;
+  margin-bottom: 28px;
+}
+
+.heroDescText {
+  font-size: 15.5px;
+  color: var(--p2-text2);
+  line-height: 1.75;
+}
+
+.heroMetaRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.heroMetaPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 12px;
+  background: var(--p2-surface);
+  border: 1px solid var(--p2-border);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--p2-text2);
+}
+
+.heroCtaRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+/* --------- SECTION SUB-HEADERS --------- */
+.subSectionHeader {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.subSectionTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.subSectionTitle {
+  font-size: clamp(20px, 2.4vw, 28px);
+  font-weight: 800;
+  color: var(--p2-text);
+  letter-spacing: -0.5px;
+}
+
+/* --------- CAPABILITIES / FEATURES GRID --------- */
+.featureGrid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+  margin-bottom: 64px;
+}
+
+.featureCard {
+  position: relative;
+  padding: 28px 24px;
+  background: var(--p2-surface);
+  border: 1px solid var(--p2-border);
+  border-radius: 20px;
+  box-shadow: var(--p2-shadow-sm);
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.featureCardGlow {
+  position: absolute;
+  top: -20%;
+  right: -20%;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  filter: blur(44px);
+  opacity: 0.1;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.featureCard:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--p2-shadow-lg);
+}
+
+.featureCard:hover .featureCardGlow {
+  opacity: 0.25;
+}
+
+.featureIconBox {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  border: 1px solid transparent;
+  transition: transform 0.3s ease;
+}
+
+.featureCard:hover .featureIconBox {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+.featureTitle {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--p2-text);
+  margin-bottom: 10px;
+  letter-spacing: -0.3px;
+  line-height: 1.3;
+}
+
+.featureDesc {
+  font-size: 13.5px;
+  color: var(--p2-text2);
+  line-height: 1.65;
+}
+
+/* --------- WHY CHOOSE US GRID --------- */
+.whyGridV2 {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.whyCardV2 {
+  position: relative;
+  padding: 28px 22px;
+  background: var(--p2-surface);
+  border: 1px solid var(--p2-border);
+  border-radius: 20px;
+  box-shadow: var(--p2-shadow-sm);
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease;
+}
+
+.whyTopBar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  opacity: 0.8;
+}
+
+.whyHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.whyIconBox {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.whyIndexBadge {
+  font-family: var(--font-space);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  opacity: 0.5;
+}
+
+.whyTitleV2 {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--p2-text);
+  margin-bottom: 8px;
+  letter-spacing: -0.2px;
+}
+
+.whyDescV2 {
+  font-size: 13px;
+  color: var(--p2-text2);
+  line-height: 1.6;
+}
+
+.whyCardV2:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--p2-shadow-lg);
+}
+
+/* --------- RESPONSIVE BREAKPOINTS --------- */
+@media (max-width: 1100px) {
+  .whyGridV2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .serviceSection {
+    padding: 60px 0;
+    scroll-margin-top: 80px;
+  }
+
+  .heroDescCard {
+    padding: 18px 20px;
+  }
+
+  .featureGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .whyGridV2 {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .heroCtaRow {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .heroCtaRow > a {
+    width: 100%;
+    justify-content: center;
+  }
+}

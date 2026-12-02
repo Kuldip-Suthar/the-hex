@@ -1,0 +1,41 @@
+/* Brand spotlight that trails the native cursor (see CursorGlow.tsx) */
+.glow {
+  --size: 380px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, #8b5cf6 55%, transparent) 0%,
+    color-mix(in srgb, #ff4d6d 28%, transparent) 38%,
+    transparent 68%
+  );
+  opacity: 0;
+  /* Light theme: multiply tints the white page with a lavender → coral haze
+     (soft-light was nearly invisible on a near-white background) */
+  mix-blend-mode: multiply;
+  will-change: transform;
+  transition: opacity 0.4s ease, scale 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Dark theme: screen blend reads as light spilling onto the page */
+:global([data-theme="dark"]) .glow {
+  mix-blend-mode: screen;
+}
+
+.glow[data-visible] { opacity: 0.5; }
+.glow[data-visible][data-active="1"] { opacity: 0.68; scale: 0.7; }
+
+/* Dark theme keeps its original strength */
+:global([data-theme="dark"]) .glow[data-visible] { opacity: 0.3; }
+:global([data-theme="dark"]) .glow[data-visible][data-active="1"] { opacity: 0.45; }
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .glow { display: none; }
+}
