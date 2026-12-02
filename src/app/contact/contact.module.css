@@ -9,6 +9,7 @@
 
 /* --------- FORM --------- */
 .form {
+  position: relative;
   background: var(--p2-surface);
   border: 1px solid var(--p2-border);
   border-radius: 20px;
@@ -224,4 +225,14 @@ select.input {
   border-radius: 50%;
   background: linear-gradient(135deg, #8b5cf6, #ff4d6d);
   box-shadow: 0 0 8px rgba(255, 77, 109, 0.7);
+}
+
+.formError {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  color: #ff4d6d;
+  background: rgba(255, 77, 109, 0.1);
+  border: 1px solid rgba(255, 77, 109, 0.35);
 }

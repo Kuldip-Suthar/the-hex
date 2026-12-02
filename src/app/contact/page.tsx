@@ -40,10 +40,31 @@ function ContactPage() {
     message: mission?.message ?? "",
   });
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
+  // Honeypot: hidden from people, often filled in by spam bots.
+  const [website, setWebsite] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSent(true);
+    if (sending) return;
+    setSending(true);
+    setError("");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...form, website }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Something went wrong. Please try again.");
+      setSent(true);
+      setForm({ name: "", email: "", company: "", service: "", budget: "", message: "" });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -115,8 +136,21 @@ function ContactPage() {
                     <textarea className={c.textarea} placeholder="Tell us about your project, goals, and timeline…" rows={6} value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} required />
                   </div>
 
-                  <LiquidGlassButton type="submit" className={s.btnPrimary}>
-                    Send Message <Send size={16} />
+                  <input
+                    type="text"
+                    name="website"
+                    value={website}
+                    onChange={e => setWebsite(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    style={{ position: "absolute", left: "-10000px", width: 1, height: 1, opacity: 0 }}
+                  />
+
+                  {error && <p className={c.formError} role="alert">{error}</p>}
+
+                  <LiquidGlassButton type="submit" className={s.btnPrimary} disabled={sending} aria-busy={sending}>
+                    {sending ? "Sending…" : <>Send Message <Send size={16} /></>}
                   </LiquidGlassButton>
                 </form>
               ) : (
